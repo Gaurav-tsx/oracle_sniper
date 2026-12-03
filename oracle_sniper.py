@@ -295,7 +295,7 @@ def run():
         wait = RETRY_INTERVAL
         limit_hits = 0
 
-        for ocpus, mem in SHAPE_CONFIGS:
+        for idx, (ocpus, mem) in enumerate(SHAPE_CONFIGS):
             size = f"{ocpus:g} OCPU/{mem:g} GB" if IS_FLEX else "fixed size"
             details = oci.core.models.LaunchInstanceDetails(
                 compartment_id=COMPARTMENT,
@@ -318,7 +318,8 @@ def run():
             except oci.exceptions.ServiceError as err:
                 if is_capacity_error(err):
                     log(f"#{attempt} {size}: out of capacity")
-                    time.sleep(3)
+                    if idx < len(SHAPE_CONFIGS) - 1:
+                        time.sleep(15)
                     continue
                 if err.status == 429:
                     log(f"#{attempt} rate limited (429) - backing off")
