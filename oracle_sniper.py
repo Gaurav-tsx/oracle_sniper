@@ -100,7 +100,7 @@ OCI_CONFIG = {
     "tenancy": TENANCY,
     "fingerprint": env("OCI_FINGERPRINT", required=True),
     "key_content": env("OCI_PRIVATE_KEY", required=True),
-    "region": env("OCI_REGION", "ap-mumbai-1"),
+    "region": env("OCI_REGION", "ap-hyderabad-1"),
 }
 if env("OCI_KEY_PASSPHRASE"):
     OCI_CONFIG["pass_phrase"] = env("OCI_KEY_PASSPHRASE")
@@ -379,7 +379,7 @@ def main():
     except oci.exceptions.ServiceError as err:
         hint = ""
         if err.status in (401, 404):
-            hint = " (check OCI_USER_OCID / OCI_TENANCY_OCID / OCI_FINGERPRINT / OCI_PRIVATE_KEY and policies)"
+            hint = " (check OCI_USER_OCID / OCI_TENANCY_OCID / OCI_FINGERPRINT / OCI_PRIVATE_KEY / OCI_REGION and policies)"
         fail(describe_error(err) + hint)
     except oci.exceptions.InvalidConfig as err:
         fields = err.args[0] if err.args and isinstance(err.args[0], dict) else {}
